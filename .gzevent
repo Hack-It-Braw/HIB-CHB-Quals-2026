@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/dimasma0305/gzcli/refs/heads/master/internal/template/templates/others/ctf-template/.gzctf/gzevent.schema.yaml
+title: "HIB-CHB-Quals-2026"
+start: "2026-08-08T02:00:00Z"
+end: "2026-08-09T02:00:00Z"
+hidden: false
+summary: "Qualification event for HIBCHB 2026."
+content: |
+  Qualification event for HIBCHB 2026.
+
+  This event is prepared for GitHub repo binding on the dimasma0305 GZCTF
+  fork. Real challenges should live under the supported category directories
+  and include a challenge.yml in each challenge root.
+acceptWithoutReview: false
+inviteCode: ""
+teamMemberCountLimit: 0
+containerCountLimit: 3
+practiceMode: true
+writeupRequired: false
+bloodBonus: 0
