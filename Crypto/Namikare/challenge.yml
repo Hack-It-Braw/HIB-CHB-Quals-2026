@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/dimasma0305/gzcli/refs/heads/main/internal/template/templates/others/ctf-template/.gzctf/challenge.schema.yaml
+
+name: "Namikare"
+author: "Ariq Ardian"
+
+# support markdown & html tags
+description: |
+  Too Lazzzyyyyyyy making chall, so i just use this Archived Chall.
+
+  https://youtu.be/5xfNTyy-Xhk?si=ArNh94umYykENJvg
+
+type: "StaticAttachment" # don't touch this value
+value: 1000 # don't touch this value
+
+flags:
+  - "HIBCHB26{this_chall_same_like_apbq_rsa_ii_but_i_modified_and_same_like_some_national_challenge_btw.._wth_is_this_chall}"
+
+provide: "./dist"
+hints:
+  - "-"
