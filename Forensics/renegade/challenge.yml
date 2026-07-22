@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/dimasma0305/gzcli/refs/heads/main/internal/template/templates/others/ctf-template/.gzctf/challenge.schema.yaml
+
+name: "renegade"
+author: "unlikeneptune"
+
+description: |
+  dump dump, di di di di dump dump.
+
+  SHA256: `d7373f136598c21687b3a4620ac8941577f92317d20a8b854238e0230e1fd4f9`
+
+  Attachment: https://drive.google.com/file/d/1a6bZX_hklBg6-k_PFgSm7pTG64Tn6U_T/view?usp=sharing
+
+type: "StaticAttachment"
+value: 1000
+
+flags:
+  - "HIBCHB26{99b42c052672cc56d962337b020808566f624c895f7e4a72f064ee7cce7f3c44}"
