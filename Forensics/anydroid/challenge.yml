@@ -25,5 +25,5 @@ container:
     enableTrafficCapture: true
 
 scripts:
-    start: cd src && docker compose up -d
+    start: cd src && docker compose up -d --build
 
