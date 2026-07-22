@@ -4,11 +4,15 @@ name: "renegade"
 author: "unlikeneptune"
 
 description: |
-  dump dump, di di di di dump dump.
+  A Windows host was seized mid-incident. Investigators suspect a rogue
+  administrator process stole another process's access token and used it
+  to impersonate a trusted identity before injecting into a third process.
 
-  SHA256: `d7373f136598c21687b3a4620ac8941577f92317d20a8b854238e0230e1fd4f9`
+  Reconstruct the attack chain across the three processes in this memory
+  dump and recover the flag hidden within.
 
-  Attachment: https://drive.google.com/file/d/1a6bZX_hklBg6-k_PFgSm7pTG64Tn6U_T/view?usp=sharing
+  Link: https://drive.google.com/file/d/1Jw2Y8TnzYex702f4a7AAMUMHfUwW9Rzs/view?usp=sharing
+  SHA256: `dddb7ee06493a851b3f65e86ff12aa8eec42a6fdb90a2e02fe874d5ac45ad845`
 
 type: "StaticAttachment"
 value: 1000
