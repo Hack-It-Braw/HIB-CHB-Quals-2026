@@ -1,5 +1,5 @@
 from pwn import *
-p = remote('localhost', 1134)
+p = remote('challenge-c34-tadmin.chall.ctf.hackitbraw.site', 32826)
 print(p.recvuntil(b'Answer: ').decode())
 answers = [
     'Ķαѕρегśķу.apk',
