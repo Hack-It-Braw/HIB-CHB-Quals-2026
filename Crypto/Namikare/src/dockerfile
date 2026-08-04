@@ -16,6 +16,6 @@ COPY --chown=challenge:challenge server.py flag.txt ./
 
 USER challenge
 
-EXPOSE 9000
+EXPOSE 2000
 
-CMD ["socat", "TCP-LISTEN:9000,reuseaddr,fork", "EXEC:python3 -u chall.py,stderr"]
+CMD ["socat", "TCP-LISTEN:2000,reuseaddr,fork", "EXEC:python3 -u chall.py,stderr"]
