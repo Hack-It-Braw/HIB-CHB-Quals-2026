@@ -1,5 +1,8 @@
 from Crypto.Util.number import getPrime
 from random import randint; import random; from libnum import s2n;import signal
+import os
+
+FLAG = os.getenv("FLAG", "HIBCHB26{TEST_FLAG}")
 
 def main():
     p = getPrime(1024)
@@ -33,7 +36,7 @@ def main():
             print("!!!!!")
             exit(1)
 
-    gift = open('flag.txt', 'r').read().strip()
+    gift = FLAG
     print(s2n(gift))
     exit(0)
 
