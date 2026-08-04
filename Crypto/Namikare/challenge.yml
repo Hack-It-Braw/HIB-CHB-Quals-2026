@@ -13,7 +13,7 @@ type: "DynamicContainer" # don't touch this value
 value: 1000 # don't touch this value
 
 container:
-    flagTemplate: "HIBCHB26{this_chall_same_like_apbq_rsa_ii_but_i_modified_and_same_like_some_national_challenge_btw.._wth_is_this_chall_[TEAM_HASH]}"
+    flagTemplate: "HIBCHB26{this_chall_same_like_apbq_rsa_ii_but_i_modified_and_same_like_some_national_challenge_btw.._wth_is_this_chall_8315667}"
     containerImage: "{{.slug}}:latest"
     memoryLimit: 1024
     cpuCount: 2
