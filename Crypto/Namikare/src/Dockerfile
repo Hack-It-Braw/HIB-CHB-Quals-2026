@@ -18,4 +18,4 @@ USER challenge
 
 EXPOSE 2000
 
-CMD ["socat", "TCP-LISTEN:2000,reuseaddr,fork", "EXEC:python3 -u chall.py,stderr"]
+CMD ["socat", "TCP-LISTEN:2000,reuseaddr,fork", "EXEC:python3 -u server.py,stderr"]
