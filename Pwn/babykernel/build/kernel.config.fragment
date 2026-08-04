@@ -1,0 +1,18 @@
+# Minimal-ish options that make this challenge easier to run/debug.
+# Merge with your kernel config if you build a fixed challenge kernel.
+CONFIG_MODULES=y
+CONFIG_MODULE_UNLOAD=y
+CONFIG_DEVTMPFS=y
+CONFIG_DEVTMPFS_MOUNT=y
+CONFIG_BLK_DEV_INITRD=y
+CONFIG_TMPFS=y
+CONFIG_PROC_FS=y
+CONFIG_SYSFS=y
+CONFIG_KALLSYMS=y
+CONFIG_KALLSYMS_ALL=y
+CONFIG_SECURITY_DMESG_RESTRICT=n
+CONFIG_RANDOMIZE_BASE=n
+# Keep mitigations available in the kernel if you want, but pass nosmep/nosmap
+# in QEMU for the intended ret2usr route.
+CONFIG_X86_SMAP=y
+CONFIG_X86_SMEP=y
