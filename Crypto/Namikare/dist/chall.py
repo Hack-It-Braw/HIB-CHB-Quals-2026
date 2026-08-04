@@ -1,4 +1,5 @@
 from Crypto.Util.number import getPrime
+from secrets import randbits
 from random import randint; import random; from libnum import s2n;import signal
 
 def main():
@@ -17,7 +18,7 @@ def main():
         a, b = randint(0, 2**312), randint(0, 2**312)
         hints.append(a * p + b * q)
 
-    m = r.getrandbits(2048)
+    m = r.getrandbits(2048) + randbits(67)
     c = pow(m, e, n)
     print(f"n = {n}")
     print(f"c = {c}")

@@ -124,4 +124,4 @@ def solve(io):
 
 if __name__ == "__main__":
     io = process(["python3", "chall.py"]) 
-    solve(io)
+    solve(io) #Workss solper

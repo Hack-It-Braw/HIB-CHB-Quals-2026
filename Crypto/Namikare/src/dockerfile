@@ -12,7 +12,7 @@ RUN useradd --create-home --uid 10001 challenge
 
 WORKDIR /home/challenge
 
-COPY --chown=challenge:challenge chall.py flag.txt ./
+COPY --chown=challenge:challenge server.py flag.txt ./
 
 USER challenge
 

@@ -7,7 +7,7 @@ def main():
     n = p * q 
     e = s2n('kaw0ru') % 59033177831737
 
-    r = random.Random() # Not mersenne, trust me
+    r = random.Random() # Not mersenne, trust 
     k = r.getrandbits(3)
     while k == 0: 
         k = r.getrandbits(3)
