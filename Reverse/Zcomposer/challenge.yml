@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/dimasma0305/gzcli/refs/heads/main/internal/template/templates/others/ctf-template/.gzctf/challenge.schema.yaml
+
+name: "Z-Composer"
+author: "Avocado"
+
+# support markdown & html tags
+description: |
+  This binary doesn't compute anything. It asks someone else to.
+
+  Network access is optional, everything you need is in the file.
+
+type: "StaticAttachment" # don't touch this value
+value: 1000 # don't touch this value
+
+flags:
+  - "HIBCHB26{th3_c4t4l0gu3_h4s_n0_n4m3s}"
+
+provide: "./dist"

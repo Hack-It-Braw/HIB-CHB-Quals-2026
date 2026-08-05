@@ -1,0 +1,7 @@
+FROM ubuntu:22.04
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        clang-15 llvm-15-dev libclang-15-dev make git python3 \
+        binutils file ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+ENV PATH=/usr/lib/llvm-15/bin:$PATH
+WORKDIR /work
