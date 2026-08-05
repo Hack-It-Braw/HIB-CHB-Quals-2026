@@ -52,7 +52,7 @@ RUN mkdir -p public/uploads && chmod 777 public/uploads writable
 COPY --chown=www-data:www-data ./src/app/Controllers/Upload.php app/Controllers/
 COPY --chown=www-data:www-data ./src/app/Config/Routes.php app/Config/
 COPY --chown=www-data:www-data ./src/app/Views/index.php app/Views/
-COPY ./src/entrypoint.sh /entrypoint.sh
+COPY src/entrypoint.sh /entrypoint.sh
 
 RUN chmod 755 /entrypoint.sh \
     && chmod -R 777 public/uploads writable
