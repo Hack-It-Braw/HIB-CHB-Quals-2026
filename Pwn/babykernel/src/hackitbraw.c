@@ -1,8 +1,3 @@
-// babykernel: intentionally vulnerable CTF kernel module
-// Device: /dev/hackitbraw
-// Intended bug: unchecked object write lets players overwrite a function pointer
-// and ret2usr into a userland privilege-escalation stub when SMEP/SMAP are disabled.
-
 #include <linux/cdev.h>
 #include <linux/device.h>
 #include <linux/fs.h>
@@ -76,8 +71,6 @@ static long hib_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
             break;
         }
 
-        // BUG: req.len is attacker controlled. hackitbraw_obj.note is only 0x40
-        // bytes, so copying more than 0x40 bytes overwrites g_obj->braw.
         if (copy_from_user(g_obj->note, (void __user *)req.buf, req.len)) {
             ret = -EFAULT;
             break;

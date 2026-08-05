@@ -7,7 +7,6 @@ mount -t devtmpfs none /dev 2>/dev/null || mount -t tmpfs none /dev
 mkdir -p /dev/pts /tmp /home/ctf
 mount -t devpts devpts /dev/pts 2>/dev/null || true
 
-# Keep the intended beginner path stable.
 echo 0 > /proc/sys/kernel/kptr_restrict 2>/dev/null || true
 echo 0 > /proc/sys/kernel/dmesg_restrict 2>/dev/null || true
 
@@ -24,8 +23,6 @@ echo "Device: /dev/hackitbraw"
 echo "Goal: exploit hackitbraw.ko and read /flag"
 echo
 
-# Start players as an unprivileged user. If busybox su is unavailable, fall back
-# to root so the VM remains debuggable during local build testing.
 if command -v su >/dev/null 2>&1; then
     exec setsid cttyhack su ctf -c /bin/sh
 else

@@ -1,13 +1,12 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/dimasma0305/gzcli/refs/heads/main/internal/template/templates/others/ctf-template/.gzctf/challenge.schema.yaml
 
 name: "babykernel"
-author: "HIB-CHB"
+author: "Suisayy"
 
 description: |
   A tiny kernel module named hackitbraw.ko exposes /dev/hackitbraw.
 
-  Break the object, overwrite its callback, use the intended ret2usr path to
-  become root, and read the dynamic flag from /flag.
+  Break the object, become root, and read the flag from /flag.
 
 type: "DynamicContainer"
 value: 500
@@ -26,7 +25,3 @@ container:
 
 scripts:
   start: docker build -t {{.slug}} .
-
-hints:
-  - "SMEP, SMAP, and KASLR are intentionally disabled."
-  - "The object has a short note buffer followed by a function pointer."

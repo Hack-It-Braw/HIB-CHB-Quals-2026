@@ -22,7 +22,6 @@ def encode_flag(flag: str) -> tuple[int, ...]:
 
 
 def make_latent_manifest(flag: str):
-    # Put the obfuscated data and key inside function constants, not globals.
     payload = encode_flag(flag)
     source = f'''
 def latent_manifest(x, sentinel="sealed"):

@@ -1,15 +1,13 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/dimasma0305/gzcli/refs/heads/main/internal/template/templates/others/ctf-template/.gzctf/challenge.schema.yaml
 
 name: "ret2ret2ret2"
-author: "HIB-CHB"
+author: "Suisayy"
 
 description: |
-  Three returns, one leak, and a very old trick.
-
   The service has a format string bug and a stack buffer overflow.
-  Leak libc, align the stack with ret; ret; ret;, and ret2libc your way to a shell.
+  Leak libc, align the stack with return, and get your way to a shell.
 
-  The dynamic flag is written to /tmp/flag inside the container.
+  The flag is written to /tmp/flag.
 
 type: "DynamicContainer" # don't touch this value
 value: 500

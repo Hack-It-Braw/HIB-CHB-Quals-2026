@@ -4,19 +4,6 @@
 
 int main(void);
 
-/*
- * ret2ret2ret2
- * Intended bugs:
- *   1. printf(fmt, ...) uses attacker-controlled fmt.
- *   2. read(0, buf, 256) overflows a 64-byte stack buffer.
- *
- * Mitigations intended for players:
- *   - NX enabled
- *   - no stack canary
- *   - no PIE
- *   - partial/no RELRO is acceptable; solve is ret2libc
- */
-
 __attribute__((naked, used))
 void pop_rdi_ret(void) {
     __asm__("pop %rdi; ret;");
@@ -52,7 +39,6 @@ void vuln(void) {
     }
 
     printf("echo> ");
-    /* The extra arguments make the format-string leak reliable for players. */
     printf(fmt, puts, main, vuln, pop_rdi_ret, ret_ret_ret);
     puts("");
 

@@ -1,5 +1,4 @@
 #!/bin/sh
-# Local version of service/repack-rootfs.sh for handout generation before Docker build.
 set -eu
 
 ROOT_DIR="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"

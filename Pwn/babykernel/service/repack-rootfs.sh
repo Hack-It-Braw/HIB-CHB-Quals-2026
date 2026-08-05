@@ -16,7 +16,6 @@ if [ ! -x "$ROOT/bin/busybox" ]; then
     cp /bin/busybox "$ROOT/bin/busybox"
 fi
 
-# Symlink common busybox applets used by init and solvers.
 for app in sh ash cat chmod chown cp echo id insmod ls mkdir mount poweroff ps su \
            setsid cttyhack dmesg uname mknod grep cut sleep base64 tar gzip dd printf stty; do
     ln -sf /bin/busybox "$ROOT/bin/$app"
@@ -30,8 +29,6 @@ if [ ! -f /challenge/assets/hackitbraw.ko ]; then
 fi
 cp /challenge/assets/hackitbraw.ko "$ROOT/hackitbraw.ko"
 
-# Dynamic GZCTF flag is injected at container startup, so write it while packing
-# the runtime initramfs rather than during image build.
 printf '%s\n' "$FLAG_VALUE" > "$ROOT/flag"
 chmod 0400 "$ROOT/flag"
 chmod +x "$ROOT/init"

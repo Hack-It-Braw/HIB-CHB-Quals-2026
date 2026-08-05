@@ -1,11 +1,11 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/dimasma0305/gzcli/refs/heads/main/internal/template/templates/others/ctf-template/.gzctf/challenge.schema.yaml
 
 name: "RFID"
-author: "HIB-CHB"
+author: "Suisayy"
 
 # support markdown & html tags
 description: |
-  The HIBCHB lab recovered a noisy ADC dump from an old low-frequency RFID reader.
+  The lab recovered a noisy ADC dump from an old low-frequency RFID reader.
 
   The reader did not print the tag values. It only saved a demodulated-envelope
   sample trace from several badge reads.
@@ -19,11 +19,3 @@ flags:
   - "HIBCHB26{C0ngr4ts_Y0U_M4n4g3d_to_Rec0v3r_d4_k3y_D15EA5ED26}"
 
 provide: "./dist"
-
-hints:
-  - "The trace is already a demodulated envelope, not a raw 125 kHz RF waveform."
-  - "One RFID data bit is close to 128 ADC samples in this capture."
-  - "Try Manchester decoding with both polarities and all bit phases."
-  - "Valid frames have a 9-bit all-ones header, row parity, column parity, and a stop bit."
-  - "The first recovered byte of each valid payload is a chunk index. The next four bytes are flag data."
-  - "Some valid-looking frames are decoys. Keep indices that form the flag and ignore out-of-range chunks."

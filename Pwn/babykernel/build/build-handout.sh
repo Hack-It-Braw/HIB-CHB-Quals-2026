@@ -23,7 +23,6 @@ ffffffff810d3c10 T prepare_kernel_cred
 ffffffff82a5bc80 D init_cred
 MAP
 
-# Pack a local practice rootfs with a dummy flag.
 GZCTF_FLAG='HIBCHB26{redacted_remote_is_dynamic}' /challenge/service/repack-rootfs.sh 2>/dev/null || \
     GZCTF_FLAG='HIBCHB26{redacted_remote_is_dynamic}' "$ROOT/service/repack-rootfs-local.sh"
 cp /tmp/rootfs.cpio.gz "$DIST/rootfs.cpio.gz"

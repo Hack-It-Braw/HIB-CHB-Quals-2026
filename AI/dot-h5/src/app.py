@@ -18,8 +18,6 @@ MODEL_PATH = Path(tempfile.gettempdir()) / "spectral_oracle.h5"
 
 
 def current_flag() -> str:
-    # GZCTF dynamic containers commonly expose the rendered flag through
-    # GZCTF_FLAG. Some local launchers use FLAG instead, so support both.
     return os.environ.get("FLAG") or os.environ.get("GZCTF_FLAG") or "HIBCHB26{flag_not_configured}"
 
 
