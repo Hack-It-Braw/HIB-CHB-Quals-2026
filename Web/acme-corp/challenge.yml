@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/dimasma0305/gzcli/refs/heads/main/internal/template/templates/others/ctf-template/.gzctf/challenge.schema.yaml
+
+name: "ACME Corp"
+author: "anakmamah"
+
+# support markdown & html tags
+description: |
+  The IT department put the ACME Corp employee portal under strict maintenance. 
+  🚧 Sorry, you can't login for a moment. 🚧
+
+type: "DynamicContainer" # don't touch this value
+value: 1000 # don't touch this value
+
+provide: "./dist"
+
+container:
+  flagTemplate: "HIBCHB26{n3v3r_push_y0ur_s3cr3t_k3y_t0_g1thub_[TEAM_HASH]}"
+  containerImage: "{{.slug}}:latest"
+  memoryLimit: 1024
+  cpuCount: 2
+  storageLimit: 1024
+  exposePort: 3000
+  enableTrafficCapture: true
+
+scripts:
+  start: cd src && docker build -t {{.slug}} .

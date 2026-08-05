@@ -1,0 +1,11 @@
+0000000000000000000000000000000000000000 b53452f15052977543c12ef21184bca1e15ac657 Dev Team <dev@acme.corp> 1784806138 +0700	commit (initial): Initial commit: Project setup
+b53452f15052977543c12ef21184bca1e15ac657 ba8da59fe6940b0431b4117a962edc5e35750f8e Dev Team <dev@acme.corp> 1784806138 +0700	commit: Add utility functions and base config
+ba8da59fe6940b0431b4117a962edc5e35750f8e 775ae0f6328f2f746acacc53f07d64c491b10c12 Dev Team <dev@acme.corp> 1784806138 +0700	commit: Update JWT secret for local testing
+775ae0f6328f2f746acacc53f07d64c491b10c12 e183cfb93c94dd6c5cc53c25d2423a0e16f84f18 Dev Team <dev@acme.corp> 1784806138 +0700	commit: Add core app logic
+e183cfb93c94dd6c5cc53c25d2423a0e16f84f18 699739286243445b5bce6439dd8143cfc61df29b Dev Team <dev@acme.corp> 1784806138 +0700	commit: SEC-402: Remove hardcoded JWT secret from source code
+699739286243445b5bce6439dd8143cfc61df29b 80bff507c0a9a7b511f94516e79ec1b8996817cd Dev Team <dev@acme.corp> 1784806138 +0700	commit: Fix typo in console log
+80bff507c0a9a7b511f94516e79ec1b8996817cd 80c27a292f87f4f4ed69ec76854495afd1aaed6f Dev Team <dev@acme.corp> 1784806138 +0700	commit: Bump version to 1.0.1
+80c27a292f87f4f4ed69ec76854495afd1aaed6f a4c742b57883ce14db4045f7da730825c9c30d2d Dev Team <dev@acmecorp.local> 1785817928 +0700	commit: docs: add internal notes regarding infra integration
+a4c742b57883ce14db4045f7da730825c9c30d2d 1ae7d31914bc9e267748bcb7914fde40d69a2af3 Security Team <sec@acmecorp.local> 1785939120 +0700	commit: docs: add PROXY_ARCHITECTURE.md to clarify JWT and middleware logic for internal teams
+1ae7d31914bc9e267748bcb7914fde40d69a2af3 80c27a292f87f4f4ed69ec76854495afd1aaed6f Security Team <sec@acmecorp.local> 1785939823 +0700	reset: moving to HEAD~2
+80c27a292f87f4f4ed69ec76854495afd1aaed6f f044a3af32c96ddf0ee4aa6610557050ff8dc3c3 Security Team <sec@acmecorp.local> 1785939823 +0700	commit: docs: add PROXY_ARCHITECTURE.md to clarify JWT and middleware logic for internal teams
