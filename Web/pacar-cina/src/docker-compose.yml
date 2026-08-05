@@ -1,8 +1,8 @@
 services:
   warmup-web:
     build:
-      context: ..
-      dockerfile: src/Dockerfile
+      context: .
+      dockerfile: Dockerfile
     restart: on-failure
     ports:
       - 8011:80

@@ -49,10 +49,10 @@ RUN cp env .env \
 RUN mkdir -p public/uploads && chmod 777 public/uploads writable
 
 # Copy the app over the scaffold
-COPY --chown=www-data:www-data ./src/app/Controllers/Upload.php app/Controllers/
-COPY --chown=www-data:www-data ./src/app/Config/Routes.php app/Config/
-COPY --chown=www-data:www-data ./src/app/Views/index.php app/Views/
-COPY src/entrypoint.sh /entrypoint.sh
+COPY --chown=www-data:www-data app/Controllers/Upload.php app/Controllers/
+COPY --chown=www-data:www-data app/Config/Routes.php app/Config/
+COPY --chown=www-data:www-data app/Views/index.php app/Views/
+COPY entrypoint.sh /entrypoint.sh
 
 RUN chmod 755 /entrypoint.sh \
     && chmod -R 777 public/uploads writable

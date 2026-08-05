@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>HOLOGY 9 — Avatar Upload</title>
+    <title>HACK IT BRAW!</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
@@ -103,8 +103,8 @@
 </head>
 <body>
 <header>
-    <div class="brand">HOLOGY <span>9</span></div>
-    <div class="org">POROS SECURITY DIVISION · QUALIFIERS 2026</div>
+    <div class="brand">HACK IT BRAW!<span>67</span></div>
+    <div class="org">QUALIFIERS 2026</div>
 </header>
 
 <main>
@@ -138,10 +138,6 @@
         <?php endif; ?>
     </div>
 </main>
-
-<footer>
-    <div>HOLOGY 9 2026 · POROS Security Division</div>
-    <div>System notice: leaderboard data is stored at <code>/flag.txt</code></div>
 </footer>
 </body>
 </html>
