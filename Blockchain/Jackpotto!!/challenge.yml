@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/dimasma0305/gzcli/refs/heads/main/internal/template/templates/others/ctf-template/.gzctf/challenge.schema.yaml
 
 name: "Jackpotto!!"
-author: "PocariKaleng"
+author: "Ariq Ardian"
 
 description: |
   The casino claims its fortune is impossible to predict. Prove it wrong.
