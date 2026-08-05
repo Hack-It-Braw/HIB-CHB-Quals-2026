@@ -9,8 +9,6 @@ description: |
 type: "DynamicContainer" # don't touch this value
 value: 1000 # don't touch this value
 
-provide: "./dist"
-
 container:
   flagTemplate: "HIBCHB26{info_aja_web_ub_banyak_pake_ci_[TEAM_HASH]}"
   containerImage: "{{.slug}}:latest"
