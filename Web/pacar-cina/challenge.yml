@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/dimasma0305/gzcli/refs/heads/main/internal/template/templates/others/ctf-template/.gzctf/challenge.schema.yaml
+
+name: "pacar 'CI'na"
+author: "2byte"
+
+description: |
+  <img src="img.jpg">
+
+type: "DynamicContainer" # don't touch this value
+value: 1000 # don't touch this value
+
+provide: "./dist"
+
+container:
+  flagTemplate: "HIBCHB26{info_aja_web_ub_banyak_pake_ci_[TEAM_HASH]}"
+  containerImage: "{{.slug}}:latest"
+  memoryLimit: 512
+  cpuCount: 2
+  storageLimit: 512
+  exposePort: 8011
+  enableTrafficCapture: false
+
+scripts:
+  start: cd src && docker compose up -d --build
