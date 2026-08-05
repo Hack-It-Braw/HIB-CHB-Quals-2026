@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/dimasma0305/gzcli/refs/heads/main/internal/template/templates/others/ctf-template/.gzctf/challenge.schema.yaml
+
+name: "Reentry"
+author: "PocariKaleng"
+
+description: |
+  The EchoVault echoes deposits back to its members. Drain its balance.
+
+type: "DynamicContainer"
+value: 1000
+
+container:
+  flagTemplate: "HIBCHB26{le-le-lelelelele-letsssgoooo_solve_another_chall_again!!!_[TEAM_HASH]}"
+  containerImage: "{{.slug}}:latest"
+  memoryLimit: 1024
+  cpuCount: 1
+  storageLimit: 1024
+  exposePort: 8080
+  enableTrafficCapture: true
+
+provide: "./dist"
+
+scripts:
+  start: cd src && docker build -t {{.slug}} .

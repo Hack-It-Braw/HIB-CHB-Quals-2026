@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/dimasma0305/gzcli/refs/heads/main/internal/template/templates/others/ctf-template/.gzctf/challenge.schema.yaml
+
+name: "Tensei Prophecy"
+author: "PocariKaleng"
+
+description: |
+  A prophecy declares one true hero. Rewrite destiny and claim the kingdom.
+
+type: "DynamicContainer"
+value: 1000
+
+container:
+  flagTemplate: "HIBCHB26{https://youtu.be/1s84rIhPuhk?si=fPQvUEUlumIWnpOu_[TEAM_HASH]}"
+  containerImage: "{{.slug}}:latest"
+  memoryLimit: 1024
+  cpuCount: 1
+  storageLimit: 1024
+  exposePort: 8080
+  enableTrafficCapture: true
+
+provide: "./dist"
+
+scripts:
+  start: cd src && docker build -t {{.slug}} .
