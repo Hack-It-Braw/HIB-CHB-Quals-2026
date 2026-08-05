@@ -2,7 +2,7 @@ from Crypto.Util.number import getPrime
 from random import randint; import random; from libnum import s2n;import signal
 import os
 
-FLAG = os.getenv("FLAG", "HIBCHB26{TEST_FLAG}")
+FLAG = os.getenv("GZCTF_FLAG", "HIBCHB26{TEST_FLAG}")
 
 def main():
     p = getPrime(1024)

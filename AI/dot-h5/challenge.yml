@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/dimasma0305/gzcli/refs/heads/main/internal/template/templates/others/ctf-template/.gzctf/challenge.schema.yaml
+
+name: ".h5"
+author: "Suisayy"
+
+# support markdown & html tags
+description: |
+  A packet-classification model was deployed as a harmless `.h5` artifact.
+  The service generates a fresh model for your team instance.
+
+  Download the model from the spawned container and recover the hidden flag from
+  the serialized function data. Do not execute untrusted model code blindly.
+
+type: "DynamicContainer"
+value: 1000
+
+container:
+  flagTemplate: "HIBCHB26{m4r5h4l3d_l4mbd4_[TEAM_HASH]}"
+  containerImage: "{{.slug}}:latest"
+  memoryLimit: 512
+  cpuCount: 1
+  storageLimit: 512
+  exposePort: 5000
+  enableTrafficCapture: false
+  usePublicHttpRoute: true
+
+scripts:
+  start: cd src && docker build -t {{.slug}} .

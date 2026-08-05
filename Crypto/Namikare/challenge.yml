@@ -21,5 +21,6 @@ container:
     exposePort: 2000
     enableTrafficCapture: true
 
+provide: "./dist"
 scripts:
     start: cd src && docker compose up -d --build

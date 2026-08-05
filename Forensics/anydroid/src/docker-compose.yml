@@ -1,0 +1,6 @@
+services:
+  anydroid:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "1134:1134"

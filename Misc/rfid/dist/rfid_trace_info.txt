@@ -1,0 +1,9 @@
+capture_name: lf_reader_multiread_dump_07
+channel: demodulated_envelope_adc
+sample_format: signed 16-bit little-endian
+sample_rate_hz: 250000
+sample_count: 1013700
+known_carrier_family: 125 kHz low-frequency RFID
+known_capture_issue: noisy lab bench, drifting baseline, short dropouts, occasional false frames
+protocol_hint: not provided by the reader
+operator_note: multiple badge reads appear in one capture

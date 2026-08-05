@@ -1,6 +1,8 @@
 from Crypto.Util.number import getPrime
-from secrets import randbits
 from random import randint; import random; from libnum import s2n;import signal
+import os
+
+FLAG = os.getenv("GZCTF_FLAG", "HIBCHB26{TEST_FLAG}")
 
 def main():
     p = getPrime(1024)
@@ -8,7 +10,7 @@ def main():
     n = p * q 
     e = s2n('kaw0ru') % 59033177831737
 
-    r = random.Random() # Not mersenne, trust me
+    r = random.Random() # Not mersenne, trust 
     k = r.getrandbits(3)
     while k == 0: 
         k = r.getrandbits(3)
@@ -18,7 +20,7 @@ def main():
         a, b = randint(0, 2**312), randint(0, 2**312)
         hints.append(a * p + b * q)
 
-    m = r.getrandbits(2048) + randbits(67)
+    m = r.getrandbits(2048)
     c = pow(m, e, n)
     print(f"n = {n}")
     print(f"c = {c}")
@@ -34,7 +36,7 @@ def main():
             print("!!!!!")
             exit(1)
 
-    gift = open('flag.txt', 'r').read().strip()
+    gift = FLAG
     print(s2n(gift))
     exit(0)
 
