@@ -1,6 +1,7 @@
 FROM dimasmaualana/eth:latest
 
 ENV LAUNCHER_PORT=5000
+ENV DISABLE_TICKET=true
 
 COPY deploy/ /home/ctf/
 COPY .env /home/ctf/.env
