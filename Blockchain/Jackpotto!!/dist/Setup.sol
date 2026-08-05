@@ -9,10 +9,13 @@ contract Setup {
     event TargetDeployed(address targetAddress);
 
     constructor() payable {
+        bytes32 previousBlockHash =
+            block.number == 0 ? bytes32(0) : blockhash(block.number - 1);
+
         uint256 initialSeed = uint256(
             keccak256(
                 abi.encodePacked(
-                    blockhash(block.number - 1),
+                    previousBlockHash,
                     block.coinbase,
                     msg.sender
                 )
