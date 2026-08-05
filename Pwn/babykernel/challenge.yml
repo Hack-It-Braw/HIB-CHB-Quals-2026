@@ -8,6 +8,9 @@ description: |
 
   Break the object, become root, and read the flag from /flag.
 
+  After connecting, wait for the VM to finish booting; the shell prompt can take
+  20-45 seconds to appear.
+
 type: "DynamicContainer"
 value: 500
 

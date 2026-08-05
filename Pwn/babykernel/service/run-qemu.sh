@@ -20,11 +20,15 @@ if [ -e /dev/kvm ] && [ "${USE_KVM:-0}" = "1" ]; then
     CPU="host"
 fi
 
+echo "[babykernel] Starting VM; the shell can take 20-45 seconds to appear..."
+echo
+
 exec timeout -k 5 "${SESSION_TIMEOUT:-300}" \
     qemu-system-x86_64 \
     $ACCEL \
     -m "${QEMU_MEM:-128M}" \
     -cpu "$CPU" \
+    -machine acpi=off \
     -kernel "$BZIMAGE" \
     -initrd "$INITRD" \
     -append "console=ttyS0 root=/dev/ram rdinit=/init quiet nokaslr nosmep nosmap panic=1 oops=panic loglevel=3" \
