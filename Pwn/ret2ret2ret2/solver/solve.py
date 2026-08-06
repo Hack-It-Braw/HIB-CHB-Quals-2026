@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 from pwn import *
 
-HOST = args.HOST or "127.0.0.1"
-PORT = int(args.PORT or 9999)
+HOST = args.HOST or "ret2ret2ret2-c47-t4.chall.ctf.hackitbraw.site"
+PORT = int(args.PORT or 32419)
 
 exe = context.binary = ELF("../dist/ret2ret2ret2", checksec=False)
 libc = ELF("../dist/libc.so.6", checksec=False)

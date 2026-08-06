@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/dimasma0305/gzcli/refs/heads/main/internal/template/templates/others/ctf-template/.gzctf/challenge.schema.yaml
+
+name: "W3W"
+author: "Suisayy"
+
+# support markdown & html tags
+description: |
+  I just did a very nice trip to X country and I want you to find out the location and it's exact coordinates this photo was taken place.
+
+  Use https://what3words.com to search for 3 words in the exact coordinate you found. Example is HIBCHB26{likewise.braced.birds}
+
+type: "StaticAttachment" # don't touch this value
+value: 1000 # don't touch this value
+
+flags:
+  - "HIBCHB26{pumps.wallet.swimmer}"
+
+provide: "./dist"

@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/dimasma0305/gzcli/refs/heads/main/internal/template/templates/others/ctf-template/.gzctf/challenge.schema.yaml
+
+name: "Suicar"
+author: "Suisayy"
+
+# support markdown & html tags
+description: |
+  When yhh bisa punya Itasha. Aku ingin kau cari tahu asal foto ini darimana dan masukkan informasi yang kau temukan di flag. 
+
+  Format : HIBCHB26{Lokasi In English_Tgl/Foto/Diambil_@pemilik_akun_x_Merk dan Model Mobil}
+
+  Contoh Flag: HIBCH26{Gelora Bung Tomo Stadium_31/08/2023_@hackitbraw.ub_Honda NSX}
+
+type: "StaticAttachment" # don't touch this value
+value: 1000 # don't touch this value
+
+flags:
+  - "HIBCHB26{Okuibuki Motor Park_26/05/2024_@kohinata17__Nissan 180SX}"
+
+provide: "./dist"
