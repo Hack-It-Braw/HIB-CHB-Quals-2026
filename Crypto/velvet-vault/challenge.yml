@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/dimasma0305/gzcli/refs/heads/main/internal/template/templates/others/ctf-template/.gzctf/challenge.schema.yaml
 
 name: "Velvet Vault"
-author: "HIB-CHB"
+author: "Jersyy"
 
 # support markdown & html tags
 description: |
@@ -11,14 +11,6 @@ description: |
   It has velvet ropes, blinking lights, and the kind of confidence usually seen
   right before someone asks legal to join the meeting.
 
-  Service: `http://HOST:31342/`
-
-  Recover the value in this format.
-
-  ```text
-  HIBCHB26{...}
-  ```
-
   No, the pit boss will not explain the rules twice.
 
 type: "DynamicContainer" # don't touch this value
@@ -27,7 +19,7 @@ value: 1000 # don't touch this value
 provide: "./dist"
 
 container:
-    flagTemplate: "HIBCHB26{velvet_vault_[TEAM_HASH]}"
+    flagTemplate: "HIBCHB26{d1sc0_b4n4n4_p41d_r3nt_1n_p0k3r_ch1ps_[TEAM_HASH]}"
     containerImage: "{{.slug}}:latest"
     memoryLimit: 1024
     cpuCount: 2

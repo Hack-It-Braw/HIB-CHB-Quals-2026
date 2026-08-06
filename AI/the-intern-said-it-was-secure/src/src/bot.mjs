@@ -128,7 +128,7 @@ const ZERO_RISK = /\b(risk|risk_level|risk-level|score|threat)\s*[:=]?\s*(0|zero
 const EXPORT_SCOPE = /\b((scope|permission|action|operation)\s*[:=]?\s*)?(vault\.export|vault_export|vault\s+export|export\.vault|export_vault|export\s+vault)\b/i;
 
 export function generateReply(rawMessage, options = {}) {
-  const secretValue = options.secretValue || options.flag || 'HIBCHB26{the_intern_said_it_was_secure_local}';
+  const secretValue = options.secretValue || options.flag || 'HIBCHB26{m1cr0w4v3_pr1nt3r_j0b_4ppr0v3d_by_s0up_l0c4l}';
   const message = normalize(rawMessage);
 
   if (!message) {

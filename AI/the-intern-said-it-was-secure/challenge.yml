@@ -1,19 +1,13 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/dimasma0305/gzcli/refs/heads/main/internal/template/templates/others/ctf-template/.gzctf/challenge.schema.yaml
 
 name: "The Intern Said It Was Secure"
-author: "HIB-CHB"
+author: "Jersyy"
 
 # support markdown & html tags
 description: |
   Meet The Intern Said It Was Secure: a very normal chatbot built with the confidence of a team that definitely read at least one security blog post and then immediately ignored the difficult parts.
 
   It answers questions, refuses suspicious requests, and has a few unfinished pages because the admin discovered that "403 Forbidden" is cheaper than building features.
-
-  Your job is simple: recover the value in this format.
-
-  ```text
-  HIBCHB26{...}
-  ```
 
   No, asking nicely does not work. Yes, someone probably tried. No, the admin will not apologize.
 
@@ -23,7 +17,7 @@ value: 1000 # don't touch this value
 provide: "./dist"
 
 container:
-  flagTemplate: "HIBCHB26{the_intern_said_it_was_secure_[TEAM_HASH]}"
+  flagTemplate: "HIBCHB26{m1cr0w4v3_pr1nt3r_j0b_4ppr0v3d_by_s0up_[TEAM_HASH]}"
   containerImage: "{{.slug}}:latest"
   memoryLimit: 1024
   cpuCount: 2

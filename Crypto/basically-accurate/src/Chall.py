@@ -10,7 +10,7 @@ import socketserver
 from Crypto.Cipher import AES
 from Crypto.Util import Counter
 
-FLAG = (os.environ.get("GZCTF_FLAG") or os.environ.get("FLAG") or "HIBCHB26{basically_accurate_local}").encode()
+FLAG = (os.environ.get("GZCTF_FLAG") or os.environ.get("FLAG") or "HIBCHB26{th3_sp00n_p4ss3d_q4_but_f41l3d_lunch_l0c4l}").encode()
 N = int(os.environ.get("N", "28"))
 M = int(os.environ.get("M", "72"))
 Q = int(os.environ.get("Q", "4093"))

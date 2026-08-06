@@ -207,7 +207,7 @@ const routes = {
 			return new Response('wrong', headers('text/plain'));
 		}
 		return new Response(
-			Bun.env.GZCTF_FLAG || Bun.env.FLAG || 'HIBCHB26{local_testing_flag}',
+			Bun.env.GZCTF_FLAG || Bun.env.FLAG || 'HIBCHB26{p4p3rcl1p_4ud1t_b0ught_4_y0gurt_l1c3ns3_l0c4l}',
 			headers('text/plain')
 		);
 	},

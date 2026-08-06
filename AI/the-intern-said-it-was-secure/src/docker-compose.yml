@@ -7,4 +7,4 @@ services:
     environment:
       NODE_ENV: production
       PORT: "3000"
-      GZCTF_FLAG: "HIBCHB26{the_intern_said_it_was_secure_local}"
+      GZCTF_FLAG: "HIBCHB26{m1cr0w4v3_pr1nt3r_j0b_4ppr0v3d_by_s0up_l0c4l}"

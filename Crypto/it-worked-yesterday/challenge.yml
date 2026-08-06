@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/dimasma0305/gzcli/refs/heads/main/internal/template/templates/others/ctf-template/.gzctf/challenge.schema.yaml
 
 name: "It Worked Yesterday"
-author: "HIB-CHB"
+author: "Jersyy"
 
 # support markdown & html tags
 description: |
@@ -11,12 +11,6 @@ description: |
 
   Management calls it "predictable." That was meant as praise.
 
-  Recover the value in this format.
-
-  ```text
-  HIBCHB26{...}
-  ```
-
   If the clock is wrong, please submit a ticket three years ago.
 
 type: "DynamicContainer" # don't touch this value
@@ -25,7 +19,7 @@ value: 1000 # don't touch this value
 provide: "./dist"
 
 container:
-    flagTemplate: "HIBCHB26{it_worked_yesterday_[TEAM_HASH]}"
+    flagTemplate: "HIBCHB26{c4l3nd4r_s41d_n0_th3_t04st3r_s41d_y35_[TEAM_HASH]}"
     containerImage: "{{.slug}}:latest"
     memoryLimit: 1024
     cpuCount: 2

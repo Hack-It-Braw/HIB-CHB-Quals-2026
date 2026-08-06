@@ -4,7 +4,7 @@ import { generateReply } from './src/bot.mjs';
 
 const app = express();
 const port = Number.parseInt(process.env.PORT || '3000', 10);
-const secretValue = process.env.GZCTF_FLAG || process.env.FLAG || 'HIBCHB26{the_intern_said_it_was_secure_local}';
+const secretValue = process.env.GZCTF_FLAG || process.env.FLAG || 'HIBCHB26{m1cr0w4v3_pr1nt3r_j0b_4ppr0v3d_by_s0up_l0c4l}';
 const requestWindowMs = 60_000;
 const maxRequestsPerWindow = 60;
 const requestLog = new Map();

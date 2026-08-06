@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/dimasma0305/gzcli/refs/heads/main/internal/template/templates/others/ctf-template/.gzctf/challenge.schema.yaml
 
 name: "Basically Accurate"
-author: "HIB-CHB"
+author: "Jersyy"
 
 # support markdown & html tags
 description: |
@@ -11,12 +11,6 @@ description: |
 
   Somewhere in the static is a message pretending to be science.
 
-  Recover the value in this format.
-
-  ```text
-  HIBCHB26{...}
-  ```
-
   The stars are not aligned. HR says that is not an excuse.
 
 type: "DynamicContainer" # don't touch this value
@@ -25,7 +19,7 @@ value: 1000 # don't touch this value
 provide: "./dist"
 
 container:
-    flagTemplate: "HIBCHB26{basically_accurate_[TEAM_HASH]}"
+    flagTemplate: "HIBCHB26{th3_sp00n_p4ss3d_q4_but_f41l3d_lunch_[TEAM_HASH]}"
     containerImage: "{{.slug}}:latest"
     memoryLimit: 1024
     cpuCount: 2

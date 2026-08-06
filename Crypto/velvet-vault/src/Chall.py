@@ -15,7 +15,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse
 
 
-FLAG = os.environ.get("GZCTF_FLAG") or os.environ.get("FLAG") or "HIBCHB26{velvet_vault_local}"
+FLAG = os.environ.get("GZCTF_FLAG") or os.environ.get("FLAG") or "HIBCHB26{d1sc0_b4n4n4_p41d_r3nt_1n_p0k3r_ch1ps_l0c4l}"
 PORT = int(os.environ.get("CTF_PORT") or os.environ.get("PORT", "31342"))
 
 MASK32 = 0xFFFFFFFF
