@@ -12,7 +12,7 @@ import os
 app = FastAPI(title="Hidden Memo")
 app.mount("/static", StaticFiles(directory="static"), name="static")
 
-FLAG = os.environ.get("FLAG", "HIBCHB26{dummy_flag_for_dev}")
+FLAG = os.environ.get("FLAG")
 
 _FLAG_PARTS = {
     "A": FLAG[:15],
