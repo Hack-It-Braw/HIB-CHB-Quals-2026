@@ -1,0 +1,10 @@
+services:
+  velvet-vault:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "${CTF_PORT:-31342}:${CTF_PORT:-31342}"
+    environment:
+      CTF_PORT: "31342"
+      GZCTF_FLAG: "HIBCHB26{velvet_vault_local}"
+      PYTHONUNBUFFERED: "1"

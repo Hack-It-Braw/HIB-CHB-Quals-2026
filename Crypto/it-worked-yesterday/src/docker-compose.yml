@@ -1,0 +1,10 @@
+services:
+  it-worked-yesterday:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "${CTF_PORT:-31340}:${CTF_PORT:-31340}"
+    environment:
+      CTF_PORT: "31340"
+      GZCTF_FLAG: "HIBCHB26{it_worked_yesterday_local}"
+      PYTHONUNBUFFERED: "1"

@@ -1,0 +1,10 @@
+services:
+  basically-accurate:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "${CTF_PORT:-31339}:${CTF_PORT:-31339}"
+    environment:
+      CTF_PORT: "31339"
+      GZCTF_FLAG: "HIBCHB26{basically_accurate_local}"
+      PYTHONUNBUFFERED: "1"

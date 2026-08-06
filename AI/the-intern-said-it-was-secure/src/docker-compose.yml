@@ -1,0 +1,10 @@
+services:
+  the-intern-said-it-was-secure:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "${HOST_PORT:-3000}:3000"
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      GZCTF_FLAG: "HIBCHB26{the_intern_said_it_was_secure_local}"

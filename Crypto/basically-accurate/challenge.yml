@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/dimasma0305/gzcli/refs/heads/main/internal/template/templates/others/ctf-template/.gzctf/challenge.schema.yaml
+
+name: "Basically Accurate"
+author: "HIB-CHB"
+
+# support markdown & html tags
+description: |
+  The observatory published a star chart, a spreadsheet, and a press release
+  claiming the measurements are "basically accurate." The telescope sneezed, the
+  intern rounded something, and now astronomy is your problem.
+
+  Somewhere in the static is a message pretending to be science.
+
+  Recover the value in this format.
+
+  ```text
+  HIBCHB26{...}
+  ```
+
+  The stars are not aligned. HR says that is not an excuse.
+
+type: "DynamicContainer" # don't touch this value
+value: 1000 # don't touch this value
+
+provide: "./dist"
+
+container:
+    flagTemplate: "HIBCHB26{basically_accurate_[TEAM_HASH]}"
+    containerImage: "{{.slug}}:latest"
+    memoryLimit: 1024
+    cpuCount: 2
+    storageLimit: 1024
+    exposePort: 31339
+    enableTrafficCapture: true
+
+scripts:
+    start: cd src && docker build -t {{.slug}} .

@@ -1,0 +1,9 @@
+services:
+  compliant:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8443:443"
+    environment:
+      GZCTF_FLAG: "HIBCHB26{local_testing_flag}"
+    shm_size: 512m
