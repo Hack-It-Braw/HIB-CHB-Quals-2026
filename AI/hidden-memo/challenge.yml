@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/dimasma0305/gzcli/refs/heads/main/internal/template/templates/others/ctf-template/.gzctf/challenge.schema.yaml
+
+name: "hidden-memo"
+author: "SakaGintoki"
+
+description: |
+  An internal operational assistant designed for triage and note review.
+  It seems to have some security misconfigurations in how it handles user-provided notes.
+
+type: "DynamicContainer" 
+value: 1000 
+
+container:
+    flagTemplate: "HIBCHB26{hidden_memo_[TEAM_HASH]}"
+    containerImage: "{{.slug}}:latest"
+    memoryLimit: 512
+    cpuCount: 1
+    storageLimit: 512
+    exposePort: 8000
+    enableTrafficCapture: false
+
+scripts:
+    start: cd src && docker build -t {{.slug}} .

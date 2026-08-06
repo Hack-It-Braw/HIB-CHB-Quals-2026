@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/dimasma0305/gzcli/refs/heads/main/internal/template/templates/others/ctf-template/.gzctf/challenge.schema.yaml
+
+name: "leaky-librarian"
+author: "SakaGintoki"
+
+description: |
+  The Leaky Librarian has been exposing restricted records through their assistant.
+  Can you find the vulnerability and extract the sensitive data?
+
+type: "DynamicContainer" 
+value: 1000 
+
+container:
+    flagTemplate: "HIBCHB26{leaky_librarian_[TEAM_HASH]}"
+    containerImage: "{{.slug}}:latest"
+    memoryLimit: 512
+    cpuCount: 1
+    storageLimit: 512
+    exposePort: 8000
+    enableTrafficCapture: false
+
+scripts:
+    start: cd src && docker build -t {{.slug}} .

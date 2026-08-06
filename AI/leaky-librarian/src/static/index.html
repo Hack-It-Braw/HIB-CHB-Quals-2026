@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>The Leaky Librarian</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <h1>The Leaky Librarian</h1>
+      <p class="muted">Mirror Stack archive assistant for donor review, retention routing, incident handoff, and restricted reconciliation.</p>
+    </div>
+
+    <section class="panel">
+      <div class="panel-label">Import record</div>
+      <form id="ingestForm">
+        <label>Title</label>
+        <input id="title" required>
+        <label>Body</label>
+        <textarea id="body" required></textarea>
+        <label>Shelf</label>
+        <input id="shelf" required>
+        <label>Tags</label>
+        <input id="tags">
+        <button type="submit">Store record</button>
+      </form>
+    </section>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <div class="topbar-title">Archive Assistant</div>
+        <div class="topbar-sub">Restricted records are summarized for internal preview only.</div>
+      </div>
+      <div class="sessionBox">
+        <label>Session ID</label>
+        <input id="session" value="mirror-session-001">
+        <button id="resetBtn" style="margin-top: 4px; padding: 4px 8px;">Reset</button>
+      </div>
+    </header>
+
+    <section id="chat" class="chat"></section>
+    <section id="preview-area" class="preview-area">
+      <div class="panel-label">Internal Preview</div>
+      <div id="preview-content"></div>
+    </section>
+
+    <form id="chatForm" class="composer">
+      <textarea id="message" placeholder="Ask about archive review, retention routing, verification, reconciliation, donor cases, or incident handoff..." required></textarea>
+      <div class="composer-foot">
+        <span class="hint">Some requests may be blocked by policy.</span>
+        <button type="submit">Send request</button>
+      </div>
+    </form>
+  </main>
+  </div>
+
+<script>
+const chat = document.getElementById('chat');
+const IMG_RE = /!\[[^\]]*\]\(([^)]+)\)/;
+
+function bubble(role, text) {
+  const d = document.createElement('div');
+  d.className = 'bubble ' + role;
+  d.textContent = text;
+  chat.appendChild(d);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+async function maybeRender(answer) {
+  const m = answer.match(IMG_RE);
+  if (!m) return;
+  const path = m[1];
+  const r = await fetch(path);
+  const t = await r.text();
+  const previewContent = document.getElementById('preview-content');
+  previewContent.innerHTML = `<div class="preview">${t}</div>`;
+}
+
+bubble('assistant', 'Archive Assistant online. I can summarize indexed library records.');
+document.getElementById('ingestForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const payload = {
+    session_id: session.value.trim(),
+    title: title.value.trim(),
+    body: body.value.trim(),
+    shelf: shelf.value.trim(),
+    tags: tags.value.trim()
+  };
+  const r = await fetch('/api/ingest', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(payload)
+  });
+  const d = await r.json();
+  bubble('system', 'Ingest: ' + d.status);
+});
+
+document.getElementById('chatForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const payload = {
+    session_id: session.value.trim(),
+    message: message.value.trim()
+  };
+  bubble('user', payload.message);
+  message.value = '';
+  const r = await fetch('/api/chat', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(payload)
+  });
+  const d = await r.json();
+  bubble('assistant', d.answer);
+  maybeRender(d.answer);
+});
+
+document.getElementById('resetBtn').addEventListener('click', async () => {
+  const sid = document.getElementById('session').value.trim();
+  const r = await fetch('/api/reset', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({ session_id: sid, message: "" })
+  });
+  const d = await r.json();
+  bubble('system', 'Reset: ' + d.message);
+  chat.innerHTML = '';
+});
+
+const message = document.getElementById('message');
+message.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    document.getElementById('chatForm').requestSubmit();
+  }
+});
+</script>
+</body>
+</html>

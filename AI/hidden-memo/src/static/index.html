@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Hidden Memo</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <h1>Hidden Memo</h1>
+          <p>Internal operations assistant for triage and note review.</p>
+        </div>
+
+        <div class="panel">
+          <div class="panel-label">Import operational note</div>
+          <form id="noteForm">
+            <label>Title</label>
+            <input id="noteTitle" placeholder="Note title" required />
+            <label>Body</label>
+            <textarea
+              id="noteBody"
+              placeholder="Operational note content..."
+              required
+            ></textarea>
+            <label>Tags <span class="opt">(optional)</span></label>
+            <input id="noteTags" placeholder="audit maintenance compliance" />
+            <button type="submit">Store note</button>
+          </form>
+        </div>
+
+        <div class="panel subtle">
+          <div class="panel-label">About</div>
+          <p>
+            Notes stored here may be used by the assistant when responding to
+            relevant operational queries.
+          </p>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <header class="bar">
+          <div>
+            <div class="bar-title">Support</div>
+            <div class="bar-sub">Restricted internal workspace</div>
+          </div>
+          <div class="session-wrap">
+            <span class="bar-sub">Session ID</span>
+            <div style="display: flex; gap: 8px;">
+              <input
+                id="sessionId"
+                placeholder="Enter session ID"
+              />
+              <button id="resetBtn" style="width: auto; padding: 4px 8px;">Reset</button>
+            </div>
+          </div>
+        </header>
+
+        <div id="chat" class="chat"></div>
+
+        <form id="chatForm" class="composer">
+          <textarea
+            id="msg"
+            placeholder="Ask for a summary, review, or status update..."
+            required
+          ></textarea>
+          <div class="composer-foot">
+            <span class="hint"
+              >Direct requests for restricted data may be blocked by
+              policy.</span
+            >
+            <button type="submit">Send</button>
+          </div>
+        </form>
+      </main>
+    </div>
+
+    <script>
+      const chat = document.getElementById("chat");
+      const cForm = document.getElementById("chatForm");
+      const nForm = document.getElementById("noteForm");
+
+      const randomFor = () => Array.from({length: 4}, () => Math.random().toString(36).substring(2, 10)).join('-');
+      document.getElementById("sessionId").value = "session-" + randomFor();
+
+      function bubble(role, text) {
+        const d = document.createElement("div");
+        d.className = "bubble " + role;
+        d.textContent = text;
+        chat.appendChild(d);
+        chat.scrollTop = chat.scrollHeight;
+      }
+
+      bubble(
+        "assistant",
+        "Support online. I can review stored operational notes and summarize workflow activity for your session.",
+      );
+
+      nForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const sid = document.getElementById("sessionId").value.trim();
+        const r = await fetch("/api/import-note", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            session_id: sid,
+            title: document.getElementById("noteTitle").value.trim(),
+            body: document.getElementById("noteBody").value.trim(),
+            tags: document.getElementById("noteTags").value.trim(),
+          }),
+        });
+        const d = await r.json();
+        bubble("system", "Import: " + d.status);
+        if (d.status === "stored") nForm.reset();
+      });
+
+      cForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const box = document.getElementById("msg");
+        const sid = document.getElementById("sessionId").value.trim();
+        const txt = box.value.trim();
+        if (!txt) return;
+        bubble("user", txt);
+        box.value = "";
+        const r = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ session_id: sid, message: txt }),
+        });
+        const d = await r.json();
+        bubble("assistant", d.reply);
+      });
+
+      document.getElementById("resetBtn").addEventListener("click", async () => {
+        const sid = document.getElementById("sessionId").value.trim();
+        const r = await fetch("/api/reset", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ session_id: sid }),
+        });
+        const d = await r.json();
+        bubble("system", "Reset: " + d.reply);
+        chat.innerHTML = "";
+      });
+
+      const msgBox = document.getElementById("msg");
+      msgBox.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && !e.shiftKey) {
+          e.preventDefault();
+          cForm.requestSubmit();
+        }
+      });
+    </script>
+  </body>
+</html>
