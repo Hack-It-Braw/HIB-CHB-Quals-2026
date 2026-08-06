@@ -10,13 +10,15 @@ description: |
 type: "DynamicContainer" 
 value: 1000 
 
+provide: "./dist"
+
 container:
-    flagTemplate: "HIBCHB26{leaky_librarian_[TEAM_HASH]}"
+    flagTemplate: "HIBCHB26{4rch1v3_d4t4_l34k_d3t3ct3d_[TEAM_HASH]}"
     containerImage: "{{.slug}}:latest"
     memoryLimit: 512
     cpuCount: 1
     storageLimit: 512
-    exposePort: 8000
+    exposePort: 5000
     enableTrafficCapture: false
 
 scripts:
