@@ -10,13 +10,15 @@ description: |
 type: "DynamicContainer" 
 value: 1000 
 
+provide: "./dist"
+
 container:
-    flagTemplate: "HIBCHB26{hidden_memo_[TEAM_HASH]}"
+    flagTemplate: "HIBCHB26{HIBCHB26{op_tr14g3_audit_tr4c3_f0und_[TEAM_HASH]}"
     containerImage: "{{.slug}}:latest"
     memoryLimit: 512
     cpuCount: 1
     storageLimit: 512
-    exposePort: 8000
+    exposePort: 5000
     enableTrafficCapture: false
 
 scripts:
