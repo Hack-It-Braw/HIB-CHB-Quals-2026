@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/dimasma0305/gzcli/refs/heads/main/internal/template/templates/others/ctf-template/.gzctf/challenge.schema.yaml
+
+name: "Akinetopsia"
+author: "Avocado"
+
+# support markdown & html tags
+description: |
+  Static.
+
+  Might want to solve "Coherence" first
+
+type: "StaticAttachment" # don't touch this value
+value: 1000 # don't touch this value
+
+flags:
+  - "HIBCHB26{c4n_y0ur_0wn_3y3s_s33_1t}"
+
+provide: "./dist/akinetopsia.zip"

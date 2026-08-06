@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/dimasma0305/gzcli/refs/heads/main/internal/template/templates/others/ctf-template/.gzctf/challenge.schema.yaml
+
+name: "peekaboo"
+author: "Avocado"
+
+# support markdown & html tags
+description: |
+  A binary that plays hide-and-seek.
+
+type: "StaticAttachment" # don't touch this value
+value: 1000 # don't touch this value
+
+flags:
+  - "HIBCHB26{peekab00_i_s33_you_6sg82yh6}"
+
+provide: "./dist"

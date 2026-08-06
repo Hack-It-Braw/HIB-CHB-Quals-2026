@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/dimasma0305/gzcli/refs/heads/main/internal/template/templates/others/ctf-template/.gzctf/challenge.schema.yaml
+
+name: "RFID"
+author: "Suisayy"
+
+# support markdown & html tags
+description: |
+  The lab recovered a noisy ADC dump from an old low-frequency RFID reader.
+
+  The reader did not print the tag values. It only saved a demodulated-envelope
+  sample trace from several badge reads.
+
+  Recover the hidden full flag from the RFID payloads.
+
+type: "StaticAttachment" # don't touch this value
+value: 1000 # don't touch this value
+
+flags:
+  - "HIBCHB26{C0ngr4ts_Y0U_M4n4g3d_to_Rec0v3r_d4_k3y_D15EA5ED26}"
+
+provide: "./dist"

@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/dimasma0305/gzcli/refs/heads/main/internal/template/templates/others/ctf-template/.gzctf/challenge.schema.yaml
+
+name: "Kuji-In"
+author: "Avocado"
+
+# support markdown & html tags
+description: |
+  Read the fingers. Count them yourself.
+
+type: "StaticAttachment" # don't touch this value
+value: 1000 # don't touch this value
+
+flags:
+  - "HIBCHB26{r34d_th3_f1ng3rs}"
+
+provide: "./dist"
