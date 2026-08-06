@@ -17,7 +17,8 @@ if [ ! -x "$ROOT/bin/busybox" ]; then
 fi
 
 for app in sh ash cat chmod chown cp echo id insmod ls mkdir mount poweroff ps su \
-           setsid cttyhack dmesg uname mknod grep cut sleep base64 tar gzip dd printf stty; do
+           setsid cttyhack dmesg uname mknod grep cut sleep base64 tar gzip dd \
+           printf stty ifconfig route ip wget; do
     ln -sf /bin/busybox "$ROOT/bin/$app"
 done
 ln -sf /bin/busybox "$ROOT/sbin/insmod"
@@ -28,6 +29,9 @@ if [ ! -f /challenge/assets/hackitbraw.ko ]; then
     exit 1
 fi
 cp /challenge/assets/hackitbraw.ko "$ROOT/hackitbraw.ko"
+if [ -f /challenge/assets/qemu-net.ko ]; then
+    cp /challenge/assets/qemu-net.ko "$ROOT/qemu-net.ko"
+fi
 
 printf '%s\n' "$FLAG_VALUE" > "$ROOT/flag"
 chmod 0400 "$ROOT/flag"

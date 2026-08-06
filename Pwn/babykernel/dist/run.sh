@@ -15,4 +15,5 @@ exec qemu-system-x86_64 \
     -monitor none \
     -serial stdio \
     -no-reboot \
-    -net none
+    -netdev user,id=net0 \
+    -device e1000,netdev=net0
