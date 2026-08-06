@@ -23,7 +23,7 @@ container:
   cpuCount: 2
   storageLimit: 2048
   exposePort: 9999
-  networkMode: "Isolated"
+  networkMode: "Open"
   enableTrafficCapture: true
 
 scripts:
