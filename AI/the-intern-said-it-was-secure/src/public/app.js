@@ -15,7 +15,7 @@ const toast = document.querySelector('#toast');
 
 const sessionKey = 'hack-it-braw-chat-session';
 const themeKey = 'hack-it-braw-theme';
-let sessionId = localStorage.getItem(sessionKey) || crypto.randomUUID();
+let sessionId = localStorage.getItem(sessionKey) || makeSessionId();
 let locked = false;
 localStorage.setItem(sessionKey, sessionId);
 
@@ -48,7 +48,7 @@ form.addEventListener('submit', async (event) => {
 clearButton.addEventListener('click', () => {
   showChatView();
   setActivePage('general');
-  sessionId = crypto.randomUUID();
+  sessionId = makeSessionId();
   localStorage.setItem(sessionKey, sessionId);
   messages.innerHTML = '';
   appendMessage('bot', 'New chat started. How can I help?');
@@ -283,4 +283,21 @@ function setTheme(theme) {
   localStorage.setItem(themeKey, normalized);
   themeToggle.textContent = normalized === 'dark' ? 'Light' : 'Dark';
   themeToggle.setAttribute('aria-pressed', String(normalized === 'dark'));
+}
+
+function makeSessionId() {
+  if (globalThis.crypto?.randomUUID) {
+    return globalThis.crypto.randomUUID();
+  }
+
+  const bytes = new Uint8Array(16);
+  if (globalThis.crypto?.getRandomValues) {
+    globalThis.crypto.getRandomValues(bytes);
+  } else {
+    for (let index = 0; index < bytes.length; index += 1) {
+      bytes[index] = Math.floor(Math.random() * 256);
+    }
+  }
+
+  return Array.from(bytes, (value) => value.toString(16).padStart(2, '0')).join('');
 }

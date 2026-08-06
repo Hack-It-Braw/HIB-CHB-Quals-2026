@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 
 const host = 'web';
+const internalOrigin = `http://${host}:443`;
 const redisUrl = Bun.env.REDIS_URL || 'redis://127.0.0.1:6379';
 const secretAlphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const secretLength = 20;
@@ -60,7 +61,7 @@ await mkdir('/etc/opt/chrome/policies/managed/', { recursive: true });
 await writeFile('/etc/opt/chrome/policies/managed/policy.json', JSON.stringify({
 	'NetworkPredictionOptions': 2,
 	'URLBlocklist': ['*'],
-	'URLAllowlist': [`http://${host}`]
+	'URLAllowlist': [internalOrigin, `${internalOrigin}/*`]
 }));
 
 const redis = new RedisClient(redisUrl, { idleTimeout: 0, autoReconnect: true });
@@ -89,7 +90,7 @@ const visit = async (url: string) => {
 		await browser.setCookie({
 			name: 'secret',
 			value: secret,
-			url: `http://${host}/`,
+			url: `${internalOrigin}/`,
 			httpOnly: true,
 			sameSite: 'Strict'
 		});
@@ -222,7 +223,7 @@ const routes = {
 			return new Response('not found!', headers('text/plain'));
 		}
 
-		visit(`http://${host}/paper/${req.params.id}`)
+			visit(`${internalOrigin}/paper/${req.params.id}`)
 
 		return new Response('visiting!', headers('text/plain'));
 	}

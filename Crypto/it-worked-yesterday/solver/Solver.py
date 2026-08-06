@@ -7,6 +7,17 @@ import socket
 import sys
 from pathlib import Path
 
+SOLVER_DIR = Path(__file__).resolve().parent
+for candidate in (
+    SOLVER_DIR,
+    SOLVER_DIR.parent / "src",
+    SOLVER_DIR.parent / "author",
+    SOLVER_DIR.parent / "chall",
+):
+    if (candidate / "Chall.py").exists():
+        sys.path.insert(0, str(candidate))
+        break
+
 from Chall import determinant, stream_xor
 
 
