@@ -15,7 +15,7 @@ app.mount("/static", StaticFiles(directory="static"), name="static")
 
 APP_KEY = b"mirror-stack-preview-key"
 
-FLAG = os.environ.get("FLAG")
+FLAG = os.environ.get("FLAG") or os.environ.get("GZCTF_FLAG") or "HIBCHB26{flag_not_configured}"
 
 FLAG_PARTS = {
     "A": FLAG[:15],
