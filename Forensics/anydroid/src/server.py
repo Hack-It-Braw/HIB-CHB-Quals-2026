@@ -55,9 +55,21 @@ def _load_questions(path: Path):
 
 QUESTIONS = _load_questions(QNA_PATH)
 
-FLAG = os.getenv("CTF_GZFLAG", "HIBCHB26{4nydr0id_574nd5_f0r_4nyrun_4nd_4ndr0id_937_i7?_[TEAM_HASH]}")
-if not FLAG:
-    raise SystemExit("[!] CTF_GZFLAG env var is required")
+
+def _load_flag():
+    for name in ("GZCTF_FLAG", "CTF_GZFLAG"):
+        flag = os.getenv(name)
+        if flag:
+            if "[TEAM_HASH]" in flag:
+                raise SystemExit(
+                    f"[!] {name} still contains unresolved [TEAM_HASH]; "
+                    "expected a generated team flag"
+                )
+            return flag
+    raise SystemExit("[!] GZCTF_FLAG env var is required")
+
+
+FLAG = _load_flag()
 
 
 _state_lock = Lock()
